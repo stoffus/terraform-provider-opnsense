@@ -174,3 +174,11 @@ Update `AGENTS.md` whenever you make changes that affect how an agent should wor
 - **Schema versioning exceptions or new rules** — update the Schema Versioning section
 
 When in doubt, err on the side of updating this file. A future agent reading stale instructions will make mistakes that are hard to catch.
+
+## Fork additions for Home Assistant
+
+- `auth_user` manages API service accounts; write only its declared fields so updates preserve API keys, passwords, groups, and OTP configuration.
+- `auth_api_key` retains its creation-only secret as a sensitive state attribute. Import cannot recover a secret. Always request the complete key list before detecting deletion, and use OPNsense's base64 key ID for deletion.
+- Never enable the API client's HTTP body logger: user/key responses contain credentials. The provider configures a discard logger intentionally.
+- `unbound_blocklist` manages individual source-scoped policies on OPNsense 25.7.8+ and applies DNSBL changes. Runtime HA toggles should use Terraform `ignore_changes = [enabled]`.
+- Fork releases use `scripts/release-fork.sh` and the `provider-mirror` branch. Pin consumers and commit lock hashes for both Linux amd64 and macOS arm64.
