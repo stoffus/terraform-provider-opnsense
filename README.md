@@ -245,30 +245,12 @@ This project is licensed under the Mozilla Public License v2.0 - see the [LICENS
 
 ## Stoffus fork: Home Assistant policy controls
 
-The `feature/ha-youtube-control` branch adds `opnsense_auth_user`,
-`opnsense_auth_api_key`, and `opnsense_unbound_blocklist`. API-key secrets are
-sensitive Terraform state values, available only when created; imported keys
-cannot recover their secret. HTTP body logging is disabled to avoid recording
-credentials.
+This fork adds `opnsense_auth_user`, `opnsense_auth_api_key`, and
+`opnsense_unbound_blocklist`. API-key secrets are sensitive Terraform state
+values, available only when created; imported keys cannot recover their secret.
+HTTP body logging is disabled to avoid recording credentials.
 
-Fork releases are published with `scripts/release-fork.sh VERSION` from a clean,
-committed checkout. Releases include Linux amd64 and macOS arm64 archives.
-Consumers use source `stoffus/opnsense` with an exact version and this CLI config:
-
-```hcl
-provider_installation {
-  network_mirror {
-    url     = "https://raw.githubusercontent.com/stoffus/terraform-provider-opnsense/provider-mirror/"
-    include = ["registry.terraform.io/stoffus/opnsense"]
-  }
-  direct {
-    exclude = ["registry.terraform.io/stoffus/opnsense"]
-  }
-}
-```
-
-Set `TF_CLI_CONFIG_FILE` to the file containing that configuration. This does not
-require a development override or replace upstream providers in other workspaces.
-Commit dependency-lock hashes for every supported deployment platform. To obtain
-fork hashes explicitly, use `terraform providers lock -net-mirror=URL` for the
-`registry.terraform.io/stoffus/opnsense` provider.
+The provider address is `registry.terraform.io/stoffus/opnsense`.
+See [Registry publication](REGISTRY-PUBLISHING.md) for signing, draft releases,
+and the one-time Registry setup. No local provider override or network mirror
+is needed once the provider is registered.

@@ -12,7 +12,7 @@ import (
 //go:generate go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs generate --provider-name terraform-provider-opnsense
 
 var (
-	opnsenseProviderName        = "registry.terraform.io/browningluke/opnsense"
+	opnsenseProviderName        = "registry.terraform.io/stoffus/opnsense"
 	version              string = "dev"
 )
 

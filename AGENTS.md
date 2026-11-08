@@ -181,4 +181,4 @@ When in doubt, err on the side of updating this file. A future agent reading sta
 - `auth_api_key` retains its creation-only secret as a sensitive state attribute. Import cannot recover a secret. Always request the complete key list before detecting deletion, and use OPNsense's base64 key ID for deletion.
 - Never enable the API client's HTTP body logger: user/key responses contain credentials. The provider configures a discard logger intentionally.
 - `unbound_blocklist` manages individual source-scoped policies on OPNsense 25.7.8+ and applies DNSBL changes. Runtime HA toggles should use Terraform `ignore_changes = [enabled]`.
-- Fork releases use `scripts/release-fork.sh` and the `provider-mirror` branch. Pin consumers and commit lock hashes for both Linux amd64 and macOS arm64.
+- Fork releases use `scripts/prepare-registry-release.sh` to create signed GitHub drafts. Follow `REGISTRY-PUBLISHING.md` for registration and publication. Pin consumers and commit lock hashes for both Linux amd64 and macOS arm64.

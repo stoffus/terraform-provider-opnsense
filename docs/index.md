@@ -7,6 +7,10 @@ description: |-
 
 # OPNsense Provider
 
+This is the Stoffus fork of `browningluke/opnsense`, adding local API service
+accounts, API keys, and per-client Unbound blocklist policies. Use the
+`stoffus/opnsense` source address for this fork.
+
 ~> Please note that this provider is under active development, and makes no
 guarantee to be stable. For that reason, it is not currently recommended
 to use this provider in any production environment. If a feature is missing,
@@ -34,7 +38,7 @@ terraform {
   required_providers {
     opnsense = {
       version = "~> x.0"
-      source  = "browningluke/opnsense"
+      source  = "stoffus/opnsense"
     }
   }
 }
